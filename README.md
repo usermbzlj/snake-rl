@@ -23,18 +23,22 @@
 
 ## 快速开始
 
-需要 [uv](https://docs.astral.sh/uv/) 和一块 NVIDIA 显卡（没有显卡也能跑，只是慢很多）。
+需要 [uv](https://docs.astral.sh/uv/)。最好有一块 NVIDIA 显卡并在 Windows 上运行；没有显卡也能跑，只是慢很多（见下文）。
 
 ```powershell
 uv sync
 uv run snake-lab
 ```
 
-浏览器会自动打开 <http://127.0.0.1:7860>。终端里还会打印局域网地址，手机访问它就能看训练、自己玩。
+浏览器会自动打开 <http://127.0.0.1:7860>。终端里还会打印局域网地址，手机访问它就能看训练、自己玩。按 Ctrl+C 停止服务，所有训练进程会一起关掉。
 
-常用参数：`uv run snake-lab --port 8080`（换端口）、`--no-open`（不自动打开浏览器）。
+常用参数：
 
-Windows 上 PyPI 的 PyTorch 只有 CPU 版，本项目已把 Windows 指向官方 CUDA 12.8 源，只要显卡驱动支持 CUDA 12.8+ 即可，不需要单独安装 CUDA Toolkit。
+- `uv run snake-lab --port 8080`：换端口。
+- `--no-open`：不自动打开浏览器。
+- `--host 127.0.0.1`：只让本机访问。默认监听 `0.0.0.0`，同一局域网里的设备都能打开。
+
+**显卡只在 Windows 上会用到。** Windows 上 PyPI 的 PyTorch 只有 CPU 版，本项目已把 Windows 指向官方 CUDA 12.8 源，只要显卡驱动支持 CUDA 12.8+ 即可，不需要单独安装 CUDA Toolkit。Linux 上 `pyproject.toml` 指定的是 CPU 版 PyTorch（为了 GitHub Actions 不下载巨大的 CUDA 包），macOS 用 PyPI 的默认版本，这两种情况都只用 CPU 训练，上面表格里的时间要长得多。
 
 ## 第一次上手建议
 
